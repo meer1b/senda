@@ -1,0 +1,20 @@
+﻿desayunar	desayunar	4625
+mochila	mochila	2475
+ducha	ducha	2370
+comer	comer	2349
+dormir	dormir	2369
+jugar	jugar	2439
+bano	baño	6929
+zapatos	zapatos	2622
+autobus	autobús	2262
+colegio	colegio	3082
+deberes	deberes	11228
+cenar	cenar	4593
+pijama	pijama	2522
+medico	médico	2467
+merienda	merienda	4695
+leer	leer	7141
+vestirse	vestir	2781
+dientes	cepillar dientes	11963
+manos	lavar manos	10384
+peinarse	peinar	2512

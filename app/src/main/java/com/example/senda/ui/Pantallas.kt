@@ -13,13 +13,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun PantallaRutinas(onIrACitas: () -> Unit, onVolver: () -> Unit) {
+fun PantallaRutinas(
+    onIrACitas: () -> Unit,
+    onIrAPictogramas: () -> Unit,
+    onVolver: () -> Unit
+) {
     Column(
         modifier = Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text("Rutinas", style = MaterialTheme.typography.headlineMedium)
         Text("Pantalla vacía (la rellena T05)")
+        Button(onClick = onIrAPictogramas) { Text("Probar pictogramas") }
         Button(onClick = onIrACitas) { Text("Ir a Citas") }
         Button(onClick = onVolver) { Text("Volver") }
     }
