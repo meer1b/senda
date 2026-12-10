@@ -38,7 +38,8 @@ val AVATARES = listOf("🦊", "🐻", "🐼", "🐯", "🐸", "🦉")
 
 @Composable
 fun PantallaPerfiles(
-    onIrARutinas: () -> Unit,
+    onAbrirPerfil: (Long) -> Unit,
+    onIrACitas: () -> Unit,
     vm: PerfilesViewModel = viewModel()
 ) {
     var nombre by remember { mutableStateOf("") }
@@ -106,7 +107,7 @@ fun PantallaPerfiles(
         }
 
         // --- Lista de perfiles guardados ---
-        Text("Perfiles guardados", style = MaterialTheme.typography.titleMedium)
+        Text("Perfiles guardados (toca uno para ver sus rutinas)", style = MaterialTheme.typography.titleMedium)
 
         if (vm.perfiles.isEmpty()) {
             Text("Todavía no hay perfiles")
@@ -118,7 +119,10 @@ fun PantallaPerfiles(
         ) {
             items(vm.perfiles, key = { it.id }) { perfil ->
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onAbrirPerfil(perfil.id) }
+                        .padding(vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
@@ -128,8 +132,8 @@ fun PantallaPerfiles(
             }
         }
 
-        OutlinedButton(onClick = onIrARutinas, modifier = Modifier.fillMaxWidth()) {
-            Text("Ir a Rutinas")
+        OutlinedButton(onClick = onIrACitas, modifier = Modifier.fillMaxWidth()) {
+            Text("Ir a Citas")
         }
     }
 }
