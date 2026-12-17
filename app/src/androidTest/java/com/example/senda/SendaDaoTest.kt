@@ -1,6 +1,7 @@
 package com.example.senda
 
 import android.content.Context
+import android.database.sqlite.SQLiteConstraintException
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -11,6 +12,7 @@ import com.example.senda.datos.Tarea
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -58,5 +60,23 @@ class SendaDaoTest {
         // 3. Comprobar
         assertEquals(3, tareas.size)
         assertEquals(listOf("Desayunar", "Vestirse", "Mochila"), tareas.map { it.nombre })
+    }
+
+
+    @Test
+    fun tareaConRutinaInexistenteSeRechaza() = runBlocking {
+        val bd = abrirBd()
+        var rechazada = false
+        try {
+            // La rutina 999 no existe: la clave foránea tiene que impedirlo
+            bd.dao().insertarTareas(
+                listOf(Tarea(nombre = "Mochila", pictograma = "mochila", orden = 1, rutinaId = 999))
+            )
+        } catch (e: SQLiteConstraintException) {
+            rechazada = true
+        }
+        bd.close()
+
+        assertTrue(rechazada)
     }
 }

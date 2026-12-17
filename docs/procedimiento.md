@@ -48,3 +48,7 @@ Datos y pantallas de Senda (Room + Compose): toda tarea que guarde, lea o muestr
 ## Ajustes
 
 Si una comprobación me enseña algo (un caso que no había previsto, un fallo que se repite), lo añado a los riesgos y a los casos de este documento. Si un fallo de datos se repite, lo convertiré en un test automático de Room para no tener que probarlo a mano cada vez.
+
+## Ayudas usadas
+
+He usado Claude (IA) para preparar el borrador de este procedimiento, la plantilla del comentario de las issues y los comandos de git para limpiar el repositorio. Los riesgos y los casos de prueba salen de las pantallas y los datos de Senda, y la comprobación de T05 la hice yo a mano en el emulador.
